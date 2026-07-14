@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grind Admin | Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-base: #121212;
+            --bg-sidebar: #000000;
+            --bg-surface: #181818;
+            --bg-surface-hover: #282828;
+            --spotify-green: #1ed760;
+            --spotify-green-hover: #1db954;
+            --text-base: #ffffff;
+            --text-muted: #b3b3b3;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-base);
+            /* Radial background green glow */
+            background-image: radial-gradient(circle at 100% 0%, rgba(30, 215, 96, 0.06) 0%, transparent 50%);
+        }
+
+        .bento-card {
+            background: var(--bg-surface);
+            border-radius: 8px;
+            box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bento-card:hover {
+            background-color: var(--bg-surface-hover);
+            box-shadow: rgba(0, 0, 0, 0.5) 0px 8px 24px;
+        }
+
+        .floating-nav {
+            background: var(--bg-sidebar);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item {
+            transition: all 0.2s ease;
+            border-radius: 4px;
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item:not(.active):hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden p-4 md:p-6 gap-6">
+
+    <!-- Sidebar -->
+    <aside class="w-24 lg:w-72 floating-nav rounded-lg flex flex-col h-full z-20 py-8 px-4 flex-shrink-0">
+        <div
+            class="px-2 lg:px-6 pb-6 border-b border-white/10 mb-6 flex justify-center lg:justify-start items-center gap-2">
+            <svg class="w-8 h-8 text-[#1ed760]" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.892-.982-.336.076-.67-.135-.747-.472-.077-.336.136-.67.472-.747 3.856-.88 7.15-.503 9.822 1.134.295.18.387.563.205.86zm1.225-2.72c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.075-1.183-.41.124-.842-.107-.967-.517-.124-.41.107-.842.517-.967 3.67-1.114 8.238-.573 11.338 1.332.367.227.488.708.26 1.075zm.105-2.836C14.39 8.66 8.448 8.463 5.008 9.508c-.528.16-1.083-.14-1.243-.668-.16-.528.14-1.083.668-1.243 3.97-1.206 10.548-.976 14.63 1.45.475.282.63.896.347 1.37-.282.475-.896.63-1.37.347z" />
+            </svg>
+            <h1 class="text-xl font-black tracking-tight text-white hidden lg:block uppercase italic">
+                GRIND<span class="text-[#1ed760]">MUSIC</span>
+            </h1>
+        </div>
+
+        <nav class="flex-1 space-y-2">
+            <a href="#" onclick="scrollToSection(event, 'top')"
+                class="nav-item active flex items-center justify-center lg:justify-start gap-4 p-3 lg:px-4 font-bold text-[#b3b3b3]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                    </path>
+                </svg>
+                <span class="hidden lg:block">Overview</span>
+            </a>
+            <a href="#clusters" onclick="scrollToSection(event, 'clusters')"
+                class="nav-item flex items-center justify-center lg:justify-start gap-4 p-3 lg:px-4 font-bold text-[#b3b3b3]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                    </path>
+                </svg>
+                <span class="hidden lg:block">AI Clusters</span>
+            </a>
+            <a href="#galaxy-section" onclick="scrollToSection(event, 'galaxy-section')"
+                class="nav-item flex items-center justify-center lg:justify-start gap-4 p-3 lg:px-4 font-bold text-[#b3b3b3]">
+                <!-- Galaxy Globe SVG -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+                <span class="hidden lg:block">Music Galaxy</span>
+            </a>
+            <a href="#activity" onclick="scrollToSection(event, 'activity')"
+                class="nav-item flex items-center justify-center lg:justify-start gap-4 p-3 lg:px-4 font-bold text-[#b3b3b3]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <span class="hidden lg:block">Data Stream</span>
+            </a>
+            <a href="#drift-section" onclick="scrollToSection(event, 'drift-section')"
+                class="nav-item flex items-center justify-center lg:justify-start gap-4 p-3 lg:px-4 font-bold text-[#b3b3b3]">
+                <!-- Line Chart SVG -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M7 12l3-3 3 3 4-4M8 21h12a2 2 0 002-2V7a2 2 0 00-2-2H8a2 2 0 00-2 2v12a2 2 0 002 2zM3 16h3M3 12h3M3 8h3" />
+                </svg>
+                <span class="hidden lg:block">Taste Drift</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-white/10">
+            <a href="/app"
+                class="flex flex-col items-center justify-center p-3 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-[#b3b3b3] hover:text-white font-bold text-xs uppercase tracking-wider gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                    </path>
+                </svg>
+                <span class="hidden lg:block">Exit Panel</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="scroll-area" class="flex-1 overflow-y-auto custom-scrollbar scroll-smooth pr-2">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-8 mt-4">
+            <div>
+                <h2 class="text-3xl font-extrabold text-white tracking-tight">Intelligence Space</h2>
+                <p class="text-[#b3b3b3] text-sm mt-1 font-medium">Real-time K-Means analytics</p>
+            </div>
+            <div class="flex items-center gap-2 bg-[#181818] border border-white/10 px-4 py-2 rounded-full shadow-md">
+                <div class="w-2 h-2 rounded-full bg-[#1ed760] animate-pulse"></div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#b3b3b3]">Live Connection</span>
+            </div>
+        </header>
+
+        <div class="space-y-6 pb-10">
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Total Tracks -->
+                <div onclick="openTracksExplorer()"
+                    class="bento-card p-6 flex flex-col justify-between h-36 cursor-pointer hover:border-[#1ed760]/30 border border-transparent transition-all">
+                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#1ed760] mb-4">
+                        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[9.5px] font-bold text-[#b3b3b3] uppercase tracking-widest mb-1">Total Tracks</p>
+                        <p id="stat-songs" class="text-3xl font-black text-white">--</p>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Users -->
+                <div onclick="openUsersDirectory()"
+                    class="bento-card p-6 flex flex-col justify-between h-36 cursor-pointer hover:border-[#1ed760]/30 border border-transparent transition-all">
+                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#1ed760] mb-4">
+                        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[9.5px] font-bold text-[#b3b3b3] uppercase tracking-widest mb-1">Ecosystem Users
+                        </p>
+                        <p id="stat-users" class="text-3xl font-black text-white">--</p>
+                    </div>
+                </div>
+
+                <!-- Streams -->
+                <div class="bento-card p-6 flex flex-col justify-between h-36">
+                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#1ed760] mb-4">
+                        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[9.5px] font-bold text-[#b3b3b3] uppercase tracking-widest mb-1">Global Streams
+                        </p>
+                        <p id="stat-plays" class="text-3xl font-black text-white">--</p>
+                    </div>
+                </div>
+
+                <!-- Active Clusters -->
+                <div
+                    class="bento-card p-6 flex flex-col justify-between h-36 bg-gradient-to-br from-[#134e23] to-[#121212]">
+                    <div class="w-8 h-8 rounded-full bg-[#1ed760] flex items-center justify-center text-black mb-4">
+                        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[9.5px] font-bold text-[#b3b3b3] uppercase tracking-widest mb-1">Active Clusters
+                        </p>
+                        <p id="stat-clusters" class="text-3xl font-black text-[#1ed760]">15</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Analytics Grid (AI Clusters) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Radar Chart (Spans 2 columns) -->
+                <div id="clusters" class="lg:col-span-2 bento-card p-6 flex flex-col">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white">Cluster Topography</h3>
+                            <p class="text-xs text-[#b3b3b3] font-medium">Multidimensional trait visualizer</p>
+                        </div>
+                        <select id="cluster-selector"
+                            class="mt-4 md:mt-0 bg-[#282828] border border-white/10 text-white font-bold rounded-full px-5 py-2.5 outline-none focus:ring-1 focus:ring-[#1ed760] transition-all text-xs w-full md:w-auto cursor-pointer shadow-md appearance-none">
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+
+                    <div
+                        class="flex-1 min-h-[380px] relative w-full flex items-center justify-center py-4 bg-[#121212]/50 rounded">
+                        <canvas id="clusterRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Radar Right Panel (Metrics) -->
+                <div class="bento-card p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold tracking-tight text-white mb-6">Node Diagnostics</h3>
+
+                        <div class="space-y-5">
+                            <div class="relative">
+                                <p class="text-[9.5px] font-bold uppercase tracking-widest text-[#b3b3b3] mb-1">
+                                    Population Size</p>
+                                <p id="c-size" class="text-lg font-bold text-white">--</p>
+                                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-white/5 mt-2"></div>
+                            </div>
+
+                            <div class="relative">
+                                <p class="text-[9.5px] font-bold uppercase tracking-widest text-[#b3b3b3] mb-1">Average
+                                    Tempo</p>
+                                <div class="flex items-baseline gap-2">
+                                    <p id="c-tempo" class="text-xl font-bold text-[#1ed760]">--</p>
+                                    <span class="text-xs font-bold text-[#b3b3b3]">BPM</span>
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-white/5 mt-2"></div>
+                            </div>
+
+                            <div class="relative">
+                                <p class="text-[9.5px] font-bold uppercase tracking-widest text-[#b3b3b3] mb-1">Loudness
+                                    (dB)</p>
+                                <p id="c-loudness" class="text-lg font-bold text-white">--</p>
+                                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-white/5 mt-2"></div>
+                            </div>
+
+                            <div class="relative">
+                                <p class="text-[9.5px] font-bold uppercase tracking-widest text-[#b3b3b3] mb-1">Global
+                                    Popularity</p>
+                                <div class="w-full bg-white/10 h-1.5 rounded-full mt-2 overflow-hidden">
+                                    <div id="c-pop-bar" class="h-full bg-[#1ed760] rounded-full" style="width: 0%">
+                                    </div>
+                                </div>
+                                <p id="c-popularity" class="text-xs font-bold text-[#b3b3b3] mt-2 text-right">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/5 bg-white/5 -mx-6 -mb-6 p-6 rounded-b">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#1ed760]"></span>
+                            <p class="text-[9.5px] uppercase font-bold tracking-widest text-[#b3b3b3]">Alpha
+                                Representative Track</p>
+                        </div>
+                        <p id="c-top-track" class="font-extrabold text-sm text-white leading-snug">--</p>
+                        <p id="c-top-artist" class="text-xs text-[#b3b3b3] font-medium mt-1">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== NEW: Music Galaxy Map Visualization ====== -->
+            <div id="galaxy-section" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 2D Scatter Chart (PCA Space) -->
+                <div class="lg:col-span-2 bento-card p-6 flex flex-col">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white">Music Galaxy
+                                Map</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="galaxyZoomIn()" title="Bigger"
+                                class="w-8 h-8 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full flex items-center justify-center text-white transition-colors text-lg font-bold">+</button>
+                            <button onclick="galaxyZoomOut()" title="Smaller"
+                                class="w-8 h-8 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full flex items-center justify-center text-white transition-colors text-lg font-bold">−</button>
+                            <button onclick="galaxyResetZoom()" title="Normal"
+                                class="text-[9px] font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-[#b3b3b3] hover:text-white transition-colors">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- ===== Galaxy Search Bar ===== -->
+                    <div class="relative mb-4" id="galaxy-search-container">
+                        <div
+                            class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 focus-within:border-[#1ed760]/50 focus-within:bg-white/[0.07] transition-all">
+                            <svg class="w-4 h-4 text-[#b3b3b3] flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            <input id="galaxy-search-input" type="text"
+                                placeholder="Search by track or artist... (e.g. Shape of You, Ed Sheeran)"
+                                autocomplete="off"
+                                class="bg-transparent border-0 outline-none text-white text-sm placeholder-[#b3b3b3]/50 flex-1 font-[Montserrat]"
+                                oninput="galaxySearchDebounced(this.value)" onkeydown="galaxySearchKeyNav(event)" />
+                            <span id="galaxy-search-loading" class="text-[10px] text-[#b3b3b3]/50 hidden">Searching...</span>
+                            <button onclick="galaxyClearSearch()" id="galaxy-search-clear"
+                                class="hidden text-[#b3b3b3] hover:text-white transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Autocomplete Dropdown -->
+                        <div id="galaxy-search-dropdown"
+                            class="absolute top-full left-0 right-0 mt-1 bg-[#1a1a1a] border border-white/10 rounded-xl overflow-hidden shadow-2xl z-50 hidden"
+                            style="max-height: 320px; overflow-y: auto;">
+                            <div id="galaxy-search-results"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-h-[420px] relative w-full bg-[#121212]/75 border border-white/5 rounded p-4"
+                        id="galaxy-loading" style="display:flex;align-items:center;justify-content:center;">
+                        <div class="text-[#b3b3b3] animate-pulse text-sm font-semibold">Galaxy Loading...</div>
+                    </div>
+                    <div class="flex-1 min-h-[420px] relative w-full bg-[#121212]/75 border border-white/5 rounded p-4"
+                        id="galaxy-canvas-wrapper" style="display:none;">
+                        <canvas id="galaxyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Simulate Adding Song Form -->
+                <div class="bento-card p-6 flex flex-col justify-between border border-white/5">
+                    <div>
+                        <h3 class="text-lg font-bold tracking-tight text-white mb-2">Real-time K-Means & PCA</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label
+                                    class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Song Name</label>
+                                <input type="text" id="sim-title"
+                                    class="w-full bg-[#2a2a2a] text-white border border-white/5 rounded px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#1ed760]"
+                                    value="Money Talks">
+                            </div>
+                            <div>
+                                <label
+                                    class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Artist</label>
+                                <input type="text" id="sim-artist"
+                                    class="w-full bg-[#2a2a2a] text-white border border-white/5 rounded px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#1ed760]"
+                                    value="Johny Tuan">
+                            </div>
+
+                            <!-- Attribute presets sliders -->
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div>
+                                    <label
+                                        class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Danceability:
+                                        <span id="val-dance">0.7</span></label>
+                                    <input type="range" id="sim-dance" min="0" max="1" step="0.01" value="0.7"
+                                        oninput="document.getElementById('val-dance').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Energy:
+                                        <span id="val-energy">0.8</span></label>
+                                    <input type="range" id="sim-energy" min="0" max="1" step="0.01" value="0.8"
+                                        oninput="document.getElementById('val-energy').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Speechiness:
+                                        <span id="val-speech">0.05</span></label>
+                                    <input type="range" id="sim-speech" min="0" max="1" step="0.01" value="0.05"
+                                        oninput="document.getElementById('val-speech').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Acousticness:
+                                        <span id="val-acoustic">0.1</span></label>
+                                    <input type="range" id="sim-acoustic" min="0" max="1" step="0.01" value="0.1"
+                                        oninput="document.getElementById('val-acoustic').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Instrumentalness:
+                                        <span id="val-instrumental">0.0</span></label>
+                                    <input type="range" id="sim-instrumental" min="0" max="1" step="0.01" value="0.0"
+                                        oninput="document.getElementById('val-instrumental').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Liveness:
+                                        <span id="val-liveness">0.12</span></label>
+                                    <input type="range" id="sim-liveness" min="0" max="1" step="0.01" value="0.12"
+                                        oninput="document.getElementById('val-liveness').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="text-[9px] uppercase font-bold text-[#b3b3b3] block mb-1">Valence:
+                                        <span id="val-valence">0.6</span></label>
+                                    <input type="range" id="sim-valence" min="0" max="1" step="0.01" value="0.6"
+                                        oninput="document.getElementById('val-valence').innerText=this.value"
+                                        class="w-full accent-[#1ed760] h-1 bg-[#2a2a2a] rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <button onclick="simulateAddSong()"
+                            class="w-full bg-[#1ed760] hover:bg-[#1db954] text-black font-bold py-2.5 rounded-full text-xs uppercase tracking-wider transition-all hover:scale-104 shadow-md">
+                            Upload
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Width Activity Stream -->
+            <div id="activity" class="bento-card p-6">
+                <div class="flex justify-between items-center mb-6 border-b border-white/5 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold tracking-tight text-white">Data Stream</h3>
+                        <p class="text-xs text-[#b3b3b3] font-medium mt-1">Live user interactions</p>
+                    </div>
+                    <button onclick="loadActivity()"
+                        class="text-[10px] font-bold uppercase tracking-wider px-5 py-2 bg-[#1ed760] hover:bg-[#1db954] text-black rounded-full transition-colors shadow-md">
+                        Force Sync
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="activity-list">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- ====== Country Trends Analytics ====== -->
+            <div id="drift-section" class="bento-card p-6 border border-white/5">
+                <!-- Header row -->
+                <div
+                    class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-white/5 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold tracking-tight text-white">Top Trending</h3>
+                    </div>
+                    <!-- Country selector -->
+                    <div class="flex items-center gap-3 mt-4 md:mt-0">
+                        <span class="text-xs font-bold text-[#b3b3b3]">Choose Country Value:</span>
+                        <select id="country-selector" onchange="loadCountryTrends(this.value)"
+                            class="bg-[#282828] border border-white/10 text-white font-bold rounded-full px-4 py-2 outline-none focus:ring-1 focus:ring-[#1ed760] transition-all text-sm cursor-pointer shadow-md appearance-none">
+                            <option value="Vietnam">🇻🇳 Vietnam</option>
+                            <option value="USA">🇺🇸 USA</option>
+                            <option value="Japan">🇯🇵 Japan</option>
+                            <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                            <option value="Brazil">🇧🇷 Brazil</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Country summary stats bar -->
+                <div class="grid grid-cols-3 gap-4 mb-6" id="country-stats-bar">
+                    <div class="bg-white/[0.04] rounded-xl p-4 text-center border border-white/5">
+                        <p class="text-[9px] uppercase font-bold text-[#b3b3b3] tracking-widest mb-1">Players
+                        </p>
+                        <p id="ct-users" class="text-2xl font-black text-white">--</p>
+                    </div>
+                    <div class="bg-white/[0.04] rounded-xl p-4 text-center border border-white/5">
+                        <p class="text-[9px] uppercase font-bold text-[#b3b3b3] tracking-widest mb-1">Played</p>
+                        <p id="ct-plays" class="text-2xl font-black text-[#1ed760]">--</p>
+                    </div>
+                    <div class="bg-white/[0.04] rounded-xl p-4 text-center border border-white/5">
+                        <p class="text-[9px] uppercase font-bold text-[#b3b3b3] tracking-widest mb-1">Songs unique</p>
+                        <p id="ct-songs" class="text-2xl font-black text-white">--</p>
+                    </div>
+                </div>
+
+                <!-- Main content: 3-column grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- LEFT: Top 10 Tracks -->
+                    <div class="lg:col-span-2 space-y-2">
+                        <h4
+                            class="text-xs font-bold uppercase tracking-widest text-[#b3b3b3] mb-3 flex items-center gap-2">
+                            <span class="text-[#1ed760]">🔥</span> Top 10 Tracks
+                        </h4>
+                        <div id="ct-top-tracks" class="space-y-1.5">
+                            <!-- Populated via JS -->
+                            <div class="text-xs text-[#b3b3b3]/50 animate-pulse py-4 text-center">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Top Artists + Cluster distribution -->
+                    <div class="space-y-6">
+                        <!-- Top Artists -->
+                        <div>
+                            <h4
+                                class="text-xs font-bold uppercase tracking-widest text-[#b3b3b3] mb-3 flex items-center gap-2">
+                                <span>🎤</span> Top Artists
+                            </h4>
+                            <div id="ct-top-artists" class="space-y-2">
+                                <div class="text-xs text-[#b3b3b3]/50 animate-pulse py-2 text-center">Loading...</div>
+                            </div>
+                        </div>
+
+                        <!-- Dominant cluster -->
+                        <div>
+                            <h4
+                                class="text-xs font-bold uppercase tracking-widest text-[#b3b3b3] mb-3 flex items-center gap-2">
+                                <span>🧩</span> Famous Taste
+                            </h4>
+                            <div id="ct-cluster-dist" class="space-y-2">
+                                <div class="text-xs text-[#b3b3b3]/50 animate-pulse py-2 text-center">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <!-- Tracks & Playlists Explorer Modal -->
+    <div id="tracks-explorer-modal"
+        class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 md:p-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div
+            class="bg-[#181818] border border-white/10 rounded-lg max-w-5xl w-full h-[88vh] flex flex-col overflow-hidden shadow-2xl transition-transform duration-300 scale-95">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-white/10 flex-shrink-0">
+                <div>
+                    <h3 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#1ed760]" fill="none" stroke="currentColor" stroke-width="2.5"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3">
+                            </path>
+                        </svg>
+                        Tracks & Playlists Explorer
+                    </h3>
+                </div>
+                <button onclick="closeTracksExplorer()"
+                    class="text-[#b3b3b3] hover:text-white transition-colors text-2xl font-bold px-2">&times;</button>
+            </div>
+
+            <!-- Tab Navigation Bar -->
+            <div class="flex bg-[#121212]/50 border-b border-white/5 px-6 flex-shrink-0">
+                <button onclick="switchExplorerTab('tracks')" id="btn-exp-tab-tracks"
+                    class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#1ed760] border-b-2 border-[#1ed760] transition-all">All Tracks</button>
+                <button onclick="switchExplorerTab('playlists')" id="btn-exp-tab-playlists"
+                    class="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#b3b3b3] border-b-2 border-transparent transition-all">Playlists</button>
+            </div>
+
+            <!-- Modal Content Area -->
+            <div class="flex-1 overflow-hidden relative">
+
+                <!-- TAB PANEL 1: Tracks List -->
+                <div id="exp-tracks-panel"
+                    class="absolute inset-0 flex flex-col p-6 space-y-4 transition-all duration-300">
+                    <!-- Filters Bar -->
+                    <div class="flex flex-col sm:flex-row gap-4 flex-shrink-0">
+                        <!-- Search input -->
+                        <div
+                            class="flex-1 flex items-center gap-3 bg-[#282828] border border-white/5 rounded-full px-5 py-2">
+                            <svg class="w-4 h-4 text-[#b3b3b3]" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            <input type="text" id="exp-track-search" onkeyup="handleTrackSearch(event)"
+                                class="w-full bg-transparent text-xs font-semibold text-white outline-none placeholder-gray-500"
+                                placeholder="Find tracks or artists...">
+                        </div>
+                        <!-- Cluster selector -->
+                        <select id="exp-cluster-filter" onchange="handleClusterFilter(this.value)"
+                            class="bg-[#282828] border border-white/5 text-[#b3b3b3] focus:text-white font-bold rounded-full px-5 py-2 outline-none focus:ring-1 focus:ring-[#1ed760] transition-all text-xs cursor-pointer shadow-md appearance-none">
+                            <option value="">All Nodes</option>
+                            <option value="0">Node 0 · Reflective Mood 💭</option>
+                            <option value="1">Node 1 · Explosive Energy 🚀</option>
+                            <option value="2">Node 2 · Late Night Chill ☕</option>
+                            <option value="3">Node 3 · Focus Zone 💻</option>
+                            <option value="4">Node 4 · Upbeat Rhythm 💃</option>
+                            <option value="5">Node 5 · Melancholy Corner 🌧️</option>
+                            <option value="6">Node 6 · Rustic & Peaceful 🍃</option>
+                            <option value="7">Node 7 · Happy & Positive ☀️</option>
+                            <option value="8">Node 8 · Global Trending 📈</option>
+                            <option value="9">Node 9 · Rainy Afternoon ☔</option>
+                            <option value="10">Node 10 · Morning Coffee ☕</option>
+                            <option value="11">Node 11 · Fiery Run 🔥</option>
+                            <option value="12">Node 12 · Gentle Lofi 🎧</option>
+                            <option value="13">Node 13 · Deep Night 🌌</option>
+                            <option value="14">Node 14 · Nostalgic Melody 📻</option>
+                        </select>
+                    </div>
+
+                    <!-- Tracks Table -->
+                    <div
+                        class="flex-1 overflow-y-auto custom-scrollbar pr-1 bg-[#121212]/30 rounded border border-white/5">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="text-[#b3b3b3] border-b border-white/10 uppercase tracking-wider font-bold">
+                                    <th class="py-3 px-4 w-12 text-center">#</th>
+                                    <th class="py-3 px-4">Track</th>
+                                    <th class="py-3 px-4">Taste Node</th>
+                                    <th class="py-3 px-4 text-center">Popularity</th>
+                                    <th class="py-3 px-4 text-right">Streams</th>
+                                    <th class="py-3 px-4 text-right">Listeners</th>
+                                    <th class="py-3 px-4 text-right">Favorites</th>
+                                </tr>
+                            </thead>
+                            <tbody id="exp-tracks-table-body" class="font-medium text-white divide-y divide-white/5">
+                                <!-- Populated dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="flex items-center justify-between pt-2 flex-shrink-0 text-xs font-bold text-[#b3b3b3]">
+                        <span id="exp-tracks-pagination-info">Showing -- to -- of -- tracks</span>
+                        <div class="flex gap-2">
+                            <button id="exp-tracks-btn-prev" onclick="changeExpTracksPage(-1)"
+                                class="bg-white/5 hover:bg-white/10 text-white px-4 py-2 rounded-full transition-colors disabled:opacity-30 disabled:pointer-events-none">Back</button>
+                            <button id="exp-tracks-btn-next" onclick="changeExpTracksPage(1)"
+                                class="bg-[#1ed760] hover:bg-[#1db954] text-black px-4 py-2 rounded-full transition-colors disabled:opacity-30 disabled:pointer-events-none">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB PANEL 2: Playlists Explorer -->
+                <div id="exp-playlists-panel"
+                    class="absolute inset-0 flex flex-col p-6 space-y-4 transition-all duration-300 translate-x-full opacity-0 pointer-events-none overflow-y-auto custom-scrollbar">
+
+                    <div id="exp-playlists-toolbar" class="flex items-center justify-between gap-4 flex-shrink-0">
+                        <div>
+                            <h4 class="text-sm font-black text-white tracking-tight">Curated Playlists</h4>
+                            <p class="text-[11px] text-[#b3b3b3] font-medium mt-0.5">Create playlists that are visible in the user app and search.</p>
+                        </div>
+                        <button onclick="openAdminPlaylistCreateModal()"
+                            class="bg-[#1ed760] hover:bg-[#1db954] text-black px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-transform hover:scale-105">
+                            Create Playlist
+                        </button>
+                    </div>
+
+                    <!-- View 1: Playlists Grid -->
+                    <div id="exp-playlists-grid-view"
+                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- View 2: Playlist Detail View (Initially hidden) -->
+                    <div id="exp-playlist-detail-view" class="hidden space-y-6">
+                        <div class="flex items-center gap-4 flex-shrink-0">
+                            <button onclick="backToPlaylistsGrid()"
+                                class="flex items-center gap-2 text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-full text-white transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                                </svg>
+                                Back to list
+                            </button>
+                            <h4 id="exp-playlist-detail-title" class="text-lg font-black text-white">Playlist Details
+                            </h4>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <img id="exp-playlist-cover" src=""
+                                class="w-40 h-40 rounded shadow-2xl object-cover bg-white/5">
+                            <div class="space-y-2">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-[#1ed760]">Curated
+                                    Playlist</span>
+                                <h2 id="exp-playlist-name" class="text-3xl font-black text-white">--</h2>
+                                <p id="exp-playlist-desc"
+                                    class="text-sm text-[#b3b3b3] font-medium leading-relaxed max-w-xl">--</p>
+                            </div>
+                        </div>
+
+                        <!-- Playlist songs list -->
+                        <div class="bg-[#121212]/30 rounded border border-white/5 overflow-hidden">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr
+                                        class="text-[#b3b3b3] border-b border-white/10 uppercase tracking-wider font-bold">
+                                        <th class="py-3 px-4 w-12 text-center">#</th>
+                                        <th class="py-3 px-4">Track</th>
+                                        <th class="py-3 px-4">Taste Node</th>
+                                        <th class="py-3 px-4 text-center">Popularity</th>
+                                        <th class="py-3 px-4 text-right">Streams</th>
+                                        <th class="py-3 px-4 text-right">Listeners</th>
+                                        <th class="py-3 px-4 text-right">Favorites</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="exp-playlist-songs-body"
+                                    class="font-medium text-white divide-y divide-white/5">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Create Playlist Modal -->
+    <div id="admin-playlist-create-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-md z-[70] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+        <div id="admin-playlist-create-panel"
+            class="bg-[#181818] border border-white/10 rounded-lg w-full max-w-2xl shadow-2xl scale-95 transition-transform duration-200 overflow-hidden">
+            <div class="p-6 border-b border-white/10 flex items-start justify-between gap-4">
+                <div>
+                    <h3 class="text-xl font-black text-white tracking-tight">Create Curated Playlist</h3>
+                    <p class="text-xs text-[#b3b3b3] mt-1">This playlist will appear in the user app and search results.</p>
+                </div>
+                <button onclick="closeAdminPlaylistCreateModal()"
+                    class="text-[#b3b3b3] hover:text-white text-2xl leading-none px-1">&times;</button>
+            </div>
+
+            <form onsubmit="submitAdminPlaylistCreate(event)" class="p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Playlist Name</label>
+                        <input id="admin-playlist-name" type="text" maxlength="80" required
+                            class="w-full bg-[#282828] border border-white/10 rounded px-3 py-2 text-sm text-white font-semibold outline-none focus:ring-1 focus:ring-[#1ed760]"
+                            placeholder="e.g. Midnight Drive">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Accent Color</label>
+                        <input id="admin-playlist-color" type="color" value="#1ed760"
+                            class="w-full h-[38px] bg-[#282828] border border-white/10 rounded px-2 py-1 cursor-pointer">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Description</label>
+                    <textarea id="admin-playlist-description" rows="3" maxlength="240"
+                        class="w-full bg-[#282828] border border-white/10 rounded px-3 py-2 text-sm text-white font-semibold outline-none resize-none focus:ring-1 focus:ring-[#1ed760]"
+                        placeholder="Describe the mood, audience, or listening moment..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Sort Strategy</label>
+                        <select id="admin-playlist-sort"
+                            class="w-full bg-[#282828] border border-white/10 rounded px-3 py-2 text-sm text-white font-bold outline-none focus:ring-1 focus:ring-[#1ed760]">
+                            <option value="popularity">Highest Popularity</option>
+                            <option value="energy">Highest Energy</option>
+                            <option value="danceability">Highest Danceability</option>
+                            <option value="acousticness">Highest Acousticness</option>
+                            <option value="instrumentalness">Highest Instrumentalness</option>
+                            <option value="valence">Highest Valence</option>
+                            <option value="valence_asc">Lowest Valence</option>
+                            <option value="energy_asc">Lowest Energy</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3] block mb-1">Track Limit</label>
+                        <input id="admin-playlist-limit" type="number" min="5" max="100" value="50"
+                            class="w-full bg-[#282828] border border-white/10 rounded px-3 py-2 text-sm text-white font-bold outline-none focus:ring-1 focus:ring-[#1ed760]">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-[#b3b3b3]">Taste Nodes</label>
+                        <label class="flex items-center gap-2 text-[11px] text-[#b3b3b3] font-bold">
+                            <input id="admin-playlist-all-nodes" type="checkbox" class="accent-[#1ed760]" onchange="toggleAdminPlaylistNodePicker(this.checked)">
+                            Use all nodes
+                        </label>
+                    </div>
+                    <div id="admin-playlist-node-picker" class="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-44 overflow-y-auto custom-scrollbar bg-[#121212]/50 border border-white/5 rounded p-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div id="admin-playlist-create-error" class="hidden text-xs text-[#f15e6c] font-bold"></div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAdminPlaylistCreateModal()"
+                        class="px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition-colors">Cancel</button>
+                    <button id="admin-playlist-create-submit" type="submit"
+                        class="px-5 py-2 rounded-full bg-[#1ed760] hover:bg-[#1db954] text-black text-xs font-black uppercase tracking-wider transition-colors">Create Playlist</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Notice Modal -->
+    <div id="admin-notice-modal"
+        class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[90] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+        <div id="admin-notice-panel"
+            class="bg-[#181818] border border-white/10 rounded-lg w-full max-w-md shadow-2xl scale-95 transition-transform duration-200 p-6">
+            <div class="flex items-start gap-4">
+                <div id="admin-notice-icon"
+                    class="w-10 h-10 rounded-full bg-[#1ed760]/15 text-[#1ed760] flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h3 id="admin-notice-title" class="text-lg font-black text-white">Done</h3>
+                    <p id="admin-notice-message" class="text-sm text-[#b3b3b3] mt-2 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex justify-end mt-6">
+                <button onclick="closeAdminNotice()"
+                    class="bg-white text-black hover:scale-105 px-6 py-2 rounded-full text-sm font-black transition-transform">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ecosystem Users Directory Modal -->
+    <div id="users-directory-modal"
+        class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 md:p-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div
+            class="bg-[#181818] border border-white/10 rounded-lg max-w-5xl w-full h-[88vh] flex flex-col overflow-hidden shadow-2xl transition-transform duration-300 scale-95">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-white/10 flex-shrink-0">
+                <div>
+                    <h3 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#1ed760]" fill="none" stroke="currentColor" stroke-width="2.5"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                            </path>
+                        </svg>
+                        Ecosystem Users Directory
+                    </h3>
+                    <p class="text-xs text-[#b3b3b3] mt-1">Manage users, inspect listening history, and review account-level music intelligence.</p>
+                </div>
+                <button onclick="closeUsersDirectory()"
+                    class="text-[#b3b3b3] hover:text-white transition-colors text-2xl font-bold px-2">&times;</button>
+            </div>
+
+            <!-- Modal Content Wrapper (Switchable between User List and User Detail) -->
+            <div class="flex-1 overflow-hidden relative flex">
+
+                <!-- PANEL 1: Users List View -->
+                <div id="dir-list-panel"
+                    class="absolute inset-0 flex flex-col p-6 space-y-4 transition-all duration-300">
+                    <!-- Search & Filter Bar -->
+                    <div
+                        class="flex items-center gap-4 bg-[#282828] border border-white/5 rounded-full px-5 py-2.5 shadow-md flex-shrink-0">
+                        <svg class="w-4 h-4 text-[#b3b3b3]" fill="none" stroke="currentColor" stroke-width="2.5"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="dir-search-input" onkeyup="handleDirSearch(event)"
+                            class="w-full bg-transparent text-xs font-semibold text-white outline-none placeholder-gray-500"
+                            placeholder="Search by User ID (e.g. U00085, tuan)...">
+                    </div>
+
+                    <!-- Scrollable Users Grid -->
+                    <div class="flex-1 overflow-y-auto custom-scrollbar pr-1">
+                        <div id="dir-users-grid"
+                            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                            <!-- Dynamically populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div
+                        class="flex items-center justify-between pt-4 border-t border-white/5 flex-shrink-0 text-xs font-bold text-[#b3b3b3]">
+                        <span id="dir-pagination-info">Showing -- to -- of -- users</span>
+                        <div class="flex gap-2">
+                            <button id="dir-btn-prev" onclick="changeDirPage(-1)"
+                                class="bg-white/5 hover:bg-white/10 text-white px-4 py-2 rounded-full transition-colors disabled:opacity-30 disabled:pointer-events-none">Back</button>
+                            <button id="dir-btn-next" onclick="changeDirPage(1)"
+                                class="bg-[#1ed760] hover:bg-[#1db954] text-black px-4 py-2 rounded-full transition-colors disabled:opacity-30 disabled:pointer-events-none">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: User Details Inspection View -->
+                <div id="dir-detail-panel"
+                    class="absolute inset-0 flex flex-col p-6 space-y-6 transition-all duration-300 translate-x-full opacity-0 pointer-events-none overflow-y-auto custom-scrollbar">
+                    <!-- Detail Header / Back button -->
+                    <div class="flex items-center gap-4 flex-shrink-0">
+                        <button onclick="backToUsersList()"
+                            class="flex items-center gap-2 text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-full text-white transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18">
+                                </path>
+                            </svg>
+                            Back to list
+                        </button>
+                        <h4 id="detail-user-title" class="text-lg font-black text-white">Account Details: U00085</h4>
+                    </div>
+
+                    <!-- Detail Grid layout -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 items-start">
+
+                        <!-- Left Column: User Summary & Stats & Taste Drift -->
+                        <div class="space-y-6 lg:col-span-1">
+                            <div class="bento-card p-5 border border-white/5 space-y-4 bg-[#1f1f1f]">
+                                <div class="flex items-center gap-4 border-b border-white/5 pb-4">
+                                    <img id="detail-user-avatar" src=""
+                                        class="w-12 h-12 rounded bg-[#121212] object-cover">
+                                    <div>
+                                        <p id="detail-user-id" class="font-extrabold text-white text-md">U00085</p>
+                                        <span
+                                            class="text-[10px] font-bold uppercase tracking-wider text-[#1ed760]">System
+                                            Profile</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-white/5 p-3 rounded border border-white/5">
+                                        <p class="text-[8.5px] uppercase font-bold text-[#b3b3b3] tracking-wider">Total
+                                            Streams</p>
+                                        <p id="detail-play-count" class="text-lg font-black text-white mt-1">--</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded border border-white/5">
+                                        <p class="text-[8.5px] uppercase font-bold text-[#b3b3b3] tracking-wider">Taste
+                                            Node</p>
+                                        <p id="detail-top-cluster"
+                                            class="text-xs font-black text-[#1ed760] mt-1 truncate">--</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabs for Favorites & Follows -->
+                            <div class="bento-card p-5 border border-white/5 bg-[#1f1f1f] space-y-4">
+                                <div class="flex border-b border-white/10">
+                                    <button onclick="switchDetailTab('favs')" id="btn-tab-favs"
+                                        class="flex-1 pb-2 text-center text-xs font-extrabold text-[#1ed760] border-b-2 border-[#1ed760] transition-all">Liked
+                                        Tracks</button>
+                                    <button onclick="switchDetailTab('follows')" id="btn-tab-follows"
+                                        class="flex-1 pb-2 text-center text-xs font-extrabold text-[#b3b3b3] border-b-2 border-transparent transition-all">Followed
+                                        Artists</button>
+                                </div>
+
+                                <div id="tab-content-favs"
+                                    class="max-h-[160px] overflow-y-auto custom-scrollbar space-y-2 text-xs">
+                                    <!-- Populated via JS -->
+                                </div>
+                                <div id="tab-content-follows"
+                                    class="hidden max-h-[160px] overflow-y-auto custom-scrollbar space-y-2 text-xs">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+
+                            <!-- User Taste Drift Wrapped summary -->
+                            <div
+                                class="bg-gradient-to-br from-[#1e102f] to-[#121212] p-5 rounded border border-purple-500/10 space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-md">🎬</span>
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400">Music Taste
+                                        Wrapped</h4>
+                                </div>
+                                <p id="detail-drift-summary" class="text-xs text-[#b3b3b3] leading-relaxed">
+                                    Loading taste analysis...
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: User Taste Drift Line Chart & Listening History -->
+                        <div class="space-y-6 lg:col-span-2">
+                            <!-- Taste Drift Line Chart -->
+                            <div class="bento-card p-5 border border-white/5 bg-[#1f1f1f]">
+                                <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Taste Drift Chart</h5>
+                                <div class="h-[200px] relative w-full bg-[#121212]/50 rounded p-2">
+                                    <canvas id="userDetailDriftChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- User listening history table -->
+                            <div class="bento-card p-5 border border-white/5 bg-[#1f1f1f] flex flex-col h-[320px]">
+                                <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3 flex-shrink-0">
+                                    Recent Listening History (deduplicated)</h5>
+                                <div class="flex-1 overflow-y-auto custom-scrollbar pr-1">
+                                    <div class="space-y-2" id="detail-history-list">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/admin/main.js?v=20260601-admin-playlists"></script>
+    <script src="/static/js/admin/galaxy.js?v=20260601-admin-playlists"></script>
+    <script src="/static/js/admin/charts.js?v=20260601-admin-playlists"></script>
+    <script src="/static/js/admin/country.js?v=20260601-admin-playlists"></script>
+</body>
+
+</html>

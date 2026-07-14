@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrindMusic | Choose Your Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #121212;
+            --bg-surface: #181818;
+            --bg-surface-hover: #2a2a2a;
+            --spotify-green: #1ed760;
+            --spotify-green-hover: #1fdf64;
+            --text-base: #ffffff;
+            --text-muted: #b3b3b3;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-base);
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-image: radial-gradient(circle at 50% 15%, rgba(30, 215, 96, 0.08) 0%, transparent 60%);
+        }
+
+        .spotify-card {
+            background-color: var(--bg-surface);
+            transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.3s ease;
+            box-shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px;
+        }
+
+        .spotify-card:hover {
+            background-color: var(--bg-surface-hover);
+            transform: translateY(-6px);
+            box-shadow: rgba(0, 0, 0, 0.6) 0px 12px 30px;
+        }
+
+        .play-btn-glow {
+            transition: all 0.3s cubic-bezier(0.3, 0, 0, 1);
+            opacity: 0;
+            transform: scale(0.8) translateY(8px);
+        }
+
+        .spotify-card:hover .play-btn-glow {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .pill-btn {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn-primary {
+            background-color: var(--spotify-green);
+            color: #000000;
+        }
+
+        .pill-btn-primary:hover {
+            background-color: var(--spotify-green-hover);
+            transform: scale(1.04);
+        }
+
+        .pill-btn-secondary {
+            background-color: transparent;
+            color: var(--text-base);
+            border: 1px solid #7c7c7c;
+        }
+
+        .pill-btn-secondary:hover {
+            border-color: #ffffff;
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="text-center w-full max-w-4xl px-4 py-8">
+        
+        <!-- Logo & Header -->
+        <div class="flex items-center justify-center gap-3 mb-4">
+            <!-- Spotify-inspired waves logo in green -->
+            <svg class="w-16 h-16 text-[#1ed760]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.892-.982-.336.076-.67-.135-.747-.472-.077-.336.136-.67.472-.747 3.856-.88 7.15-.503 9.822 1.134.295.18.387.563.205.86zm1.225-2.72c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.075-1.183-.41.124-.842-.107-.967-.517-.124-.41.107-.842.517-.967 3.67-1.114 8.238-.573 11.338 1.332.367.227.488.708.26 1.075zm.105-2.836C14.39 8.66 8.448 8.463 5.008 9.508c-.528.16-1.083-.14-1.243-.668-.16-.528.14-1.083.668-1.243 3.97-1.206 10.548-.976 14.63 1.45.475.282.63.896.347 1.37-.282.475-.896.63-1.37.347z"/>
+            </svg>
+            <h1 class="text-6xl font-black uppercase tracking-tighter italic">GRIND<span class="text-[#1ed760]">MUSIC</span></h1>
+        </div>
+        <p class="text-sm uppercase tracking-[0.25em] text-[#b3b3b3] mb-16">Data-Driven Music Exploration</p>
+
+        <!-- Role Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            
+            <!-- User Card -->
+            <a href="/app" class="spotify-card p-10 rounded-lg text-center flex flex-col items-center group relative overflow-hidden">
+                <div class="text-5xl mb-6 relative">
+                    🎧
+                </div>
+                <h2 class="text-2xl font-bold mb-3">User Portal</h2>
+                <p class="text-sm text-[#b3b3b3] mb-8 max-w-xs leading-relaxed">Personalized music recommendations, favorite tracks, and real-time search engine.</p>
+                
+                <!-- Pill CTA Button -->
+                <div class="pill-btn pill-btn-primary px-8 py-3.5 rounded-full inline-block mt-auto shadow-md">
+                    Launch Player
+                </div>
+
+                <!-- Hover Floating Play Button -->
+                <div class="play-btn-glow absolute bottom-4 right-4 w-12 h-12 bg-[#1ed760] rounded-full flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-black ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Admin Card -->
+            <a href="/admin" class="spotify-card p-10 rounded-lg text-center flex flex-col items-center group relative overflow-hidden">
+                <div class="text-5xl mb-6">
+                    📊
+                </div>
+                <h2 class="text-2xl font-bold mb-3">Admin Panel</h2>
+                <p class="text-sm text-[#b3b3b3] mb-8 max-w-xs leading-relaxed">System management, multi-dimensional K-Means cluster analysis, and real-time data stream.</p>
+                
+                <!-- Pill CTA Button -->
+                <div class="pill-btn pill-btn-secondary px-8 py-3.5 rounded-full inline-block mt-auto">
+                    View Analytics
+                </div>
+
+                <!-- Hover Floating Play Button -->
+                <div class="play-btn-glow absolute bottom-4 right-4 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"/>
+                    </svg>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="mt-20 text-[10px] uppercase tracking-[0.2em] text-[#535353] font-semibold">
+            Powered by K-Means Clustering & FastAPI
+        </div>
+    </div>
+
+</body>
+</html>
